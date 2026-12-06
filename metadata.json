@@ -1,0 +1,15 @@
+{
+  "name": "ZIDA",
+  "symbol": "ZIDA",
+  "description": "ZIDA — an affordable, easy-to-access community token that rewards its holders with periodic gifts, worldwide.",
+  "image": "https://raw.githubusercontent.com/bazsozsolt/zida-token/main/assets/logo.png",
+  "properties": {
+    "files": [
+      {
+        "uri": "https://raw.githubusercontent.com/bazsozsolt/zida-token/main/assets/logo.png",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}
