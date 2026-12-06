@@ -150,6 +150,8 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .facts .span { grid-column: 1 / -1; }
+
     .mint-block {
       grid-column: 1 / -1;
       padding-top: 0.35rem;
@@ -298,13 +300,17 @@
             <dt>Decimals</dt>
             <dd>9</dd>
           </div>
-          <div>
+          <div class="span">
             <dt>Total supply</dt>
             <dd>1,000,000,000 ZIDA</dd>
           </div>
           <div>
             <dt>Mint authority</dt>
             <dd>Currently held</dd>
+          </div>
+          <div>
+            <dt>Freeze authority</dt>
+            <dd>None</dd>
           </div>
           <div class="mint-block">
             <dt>Mint address</dt>
