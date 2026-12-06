@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to add ZIDA to your wallet</title>
+  <meta name="description" content="How to add the ZIDA Solana SPL token to Trust Wallet, Phantom or Solflare, find your Solana receive address, and check the official mint address.">
+  <meta name="theme-color" content="#E85A32">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="canonical" href="https://bazsozsolt.github.io/zida-token/wallet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to add ZIDA to your wallet">
+  <meta property="og:description" content="Step-by-step guide for Trust Wallet, Phantom and Solflare, plus the official ZIDA mint address.">
+  <meta property="og:image" content="https://bazsozsolt.github.io/zida-token/logo.png">
+  <meta property="og:url" content="https://bazsozsolt.github.io/zida-token/wallet.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to add ZIDA to your wallet">
+  <meta name="twitter:description" content="Step-by-step guide for Trust Wallet, Phantom and Solflare, plus the official ZIDA mint address.">
+  <meta name="twitter:image" content="https://bazsozsolt.github.io/zida-token/logo.png">
+  <style>
+    :root {
+      --orange: #f07030;
+      --orange-deep: #e85a32;
+      --orange-warm: #f09020;
+      --ink: #2a1c16;
+      --muted: #6d564b;
+      --line: rgba(232, 90, 50, 0.18);
+      --card: #fffdfb;
+      --bg: #fff6ef;
+      --halo: rgba(240, 112, 48, 0.16);
+      --focus: #c4461c;
+      --safety-bg: #fff8f3;
+      --safety-line: rgba(196, 70, 28, 0.28);
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+      --mono: "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--halo), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(240, 144, 32, 0.08), transparent 40%),
+        var(--bg);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(760px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 3.25rem 0 2.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .logo-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow:
+        0 0 0 1px var(--line),
+        0 18px 40px var(--halo);
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-wrap img {
+      width: 98px;
+      height: 98px;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 5vw, 2.35rem);
+      letter-spacing: 0.02em;
+      margin: 0 0 0.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .kicker {
+      margin: 0 0 0.65rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      margin: 0.85rem auto 0;
+      max-width: 40rem;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem 0.9rem;
+      margin: 1.15rem 0 0;
+      font-size: 0.92rem;
+    }
+
+    .site-nav a {
+      color: var(--orange-deep);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover { text-decoration: underline; }
+
+    .site-nav a[aria-current="page"] {
+      color: var(--ink);
+      text-decoration: none;
+      cursor: default;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.5rem 1.6rem 1.55rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 10px 30px rgba(42, 28, 22, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
+    }
+
+    h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    h3:first-of-type { margin-top: 0.15rem; }
+
+    section p, section li {
+      color: #3b2a23;
+    }
+
+    section p { margin: 0 0 0.85rem; }
+    section p:last-child { margin-bottom: 0; }
+
+    ol, ul {
+      margin: 0 0 0.85rem;
+      padding-left: 1.2rem;
+    }
+
+    li { margin: 0.35rem 0; }
+    li::marker { color: var(--orange-deep); }
+
+    .mint-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .mint {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      word-break: break-all;
+      line-height: 1.45;
+      flex: 1 1 16rem;
+    }
+
+    button.copy {
+      appearance: none;
+      border: 1px solid var(--orange-deep);
+      background: linear-gradient(135deg, var(--orange-warm), var(--orange-deep));
+      color: #fff;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px var(--halo);
+    }
+
+    button.copy:hover { filter: brightness(1.05); }
+
+    button.copy:focus-visible,
+    .links a:focus-visible,
+    .site-nav a:focus-visible,
+    section a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    button.copy[data-copied="true"] {
+      background: #2f6b3c;
+      border-color: #2f6b3c;
+    }
+
+    .meta {
+      margin: 0.85rem 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .meta strong { color: var(--ink); font-weight: 600; }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.35rem;
+    }
+
+    .links a,
+    a.help {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.6rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--orange-deep);
+      color: var(--orange-deep);
+      text-decoration: none;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    a.help {
+      min-height: 0;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.82rem;
+      margin: 0.15rem 0.35rem 0.15rem 0;
+    }
+
+    .links a:hover,
+    a.help:hover {
+      background: linear-gradient(135deg, var(--orange-warm), var(--orange-deep));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .help-row {
+      margin: 0.9rem 0 0;
+    }
+
+    .note {
+      margin: 0.85rem 0 0;
+      padding: 0.75rem 0.9rem;
+      background: rgba(240, 112, 48, 0.06);
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .safety {
+      background: var(--safety-bg);
+      border-color: var(--safety-line);
+    }
+
+    .safety h2 { color: var(--focus); }
+
+    .safety ul { margin-bottom: 0; }
+
+    footer {
+      margin-top: 1.6rem;
+      padding: 0 0.2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .social {
+      margin: 0 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.15rem;
+    }
+
+    .social a {
+      color: var(--orange-deep);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .social a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding-top: 2.1rem; }
+      .logo-wrap { width: 96px; height: 96px; }
+      .logo-wrap img { width: 84px; height: 84px; }
+      .lead { font-size: 1.02rem; }
+      section { padding: 1.25rem 1.15rem 1.3rem; border-radius: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button.copy, .links a, a.help { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo-wrap">
+        <a href="index.html"><img src="logo.png" width="98" height="98" alt="ZIDA logo: an orange heart and globe with the letter Z"></a>
+      </div>
+      <p class="kicker">ZIDA on Solana</p>
+      <h1>How to add ZIDA to your wallet</h1>
+      <p class="lead">ZIDA is a Solana SPL token. This page shows how to display it in Trust Wallet, Phantom or Solflare, and how to find your Solana receive address. Button labels can vary slightly between app versions.</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="wallet.html" aria-current="page">Wallet guide</a>
+        <a href="https://x.com/zidacoin" rel="noopener noreferrer">X</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="mint-heading">
+        <h2 id="mint-heading">Official mint address</h2>
+        <p>Always check this address before you add a token or accept something labelled ZIDA. Fake tokens often reuse the name or logo.</p>
+        <div class="mint-row">
+          <span class="mint" id="mint-address">7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5</span>
+          <button class="copy" type="button" id="copy-mint" aria-label="Copy mint address">Copy</button>
+        </div>
+        <p class="meta"><strong>Network:</strong> Solana (SPL) &nbsp;·&nbsp; <strong>Decimals:</strong> 9 &nbsp;·&nbsp; <strong>Symbol:</strong> ZIDA</p>
+        <nav class="links" aria-label="Token explorer">
+          <a href="https://solscan.io/token/7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5" rel="noopener noreferrer">View on Solscan</a>
+        </nav>
+      </section>
+
+      <section aria-labelledby="receive-heading">
+        <h2 id="receive-heading">Your Solana receive address</h2>
+        <p>ZIDA uses your Solana wallet address, the same one you use for SOL. It is safe to share this address. Never share your recovery phrase.</p>
+        <p>Do not use an Ethereum or other EVM address (these usually start with <span class="mint" style="font-size:0.9em">0x</span>). ZIDA can only be received on Solana.</p>
+        <h3>Trust Wallet</h3>
+        <ol>
+          <li>Open Trust Wallet and choose <strong>Receive</strong> on the home screen, or open Solana (SOL) and then choose <strong>Receive</strong>.</li>
+          <li>If you searched from Receive, look up <strong>Solana</strong> or <strong>SOL</strong> and select it.</li>
+          <li>Your Solana address appears under the QR code. Tap <strong>Copy</strong> and check the full address before you share it.</li>
+        </ol>
+        <h3>Phantom</h3>
+        <ol>
+          <li>Select the account you want to use.</li>
+          <li>On mobile, go to the Home tab and tap <strong>Deposit</strong>, then <strong>Receive Crypto</strong>. In the browser extension, click <strong>Receive</strong> on the Home tab.</li>
+          <li>Choose the <strong>Solana</strong> network, then copy the address or show the QR code.</li>
+        </ol>
+        <h3>Solflare</h3>
+        <ol>
+          <li>Open Solflare and select the account you want to use.</li>
+          <li>Tap or click the wallet name at the top of the screen to copy the address, or choose <strong>Receive</strong>.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="trust-heading">
+        <h2 id="trust-heading">Trust Wallet</h2>
+        <p>A search for “ZIDA” may not find it yet. Add it as a custom token with the official mint address. Until Trust Wallet lists ZIDA, the logo may show as text or a ticker instead of the heart-and-globe image.</p>
+        <h3>Mobile app</h3>
+        <ol>
+          <li>Open Trust Wallet. On the main screen, tap the <strong>+</strong> button at the top right. (In some versions this is <strong>Manage crypto</strong> at the bottom of your asset list.)</li>
+          <li>You can try searching for ZIDA. If it does not appear, tap <strong>+</strong> again to add a custom token.</li>
+          <li>Select the <strong>Solana</strong> network.</li>
+          <li>Paste the official mint address from this page.</li>
+          <li>Check that the name and symbol show as ZIDA, and that decimals are 9 if the app asks you to enter them.</li>
+          <li>Tap <strong>Import</strong>.</li>
+        </ol>
+        <h3>Browser extension</h3>
+        <ol>
+          <li>On the main screen, scroll to the bottom and click <strong>Manage crypto</strong>.</li>
+          <li>Click <strong>+</strong>, select the <strong>Solana</strong> network, and paste the official mint address.</li>
+          <li>Review the details, then click <strong>Import</strong>.</li>
+        </ol>
+        <p class="note">Trust Wallet may warn that it cannot verify an unlisted token. That is expected until ZIDA is listed. Still check that the mint address matches this page exactly.</p>
+        <p class="help-row">
+          <a class="help" href="https://trustwallet.com/blog/academy/how-to-add-a-custom-token-using-trust-wallet" rel="noopener noreferrer">Trust Wallet: add a custom token</a>
+          <a class="help" href="https://trustwallet.com/blog/academy/how-to-receive-crypto-using-trust-wallet" rel="noopener noreferrer">Trust Wallet: receive crypto</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="phantom-heading">
+        <h2 id="phantom-heading">Phantom</h2>
+        <p>You do not need to import ZIDA by hand. Phantom’s help pages say tokens appear automatically once a transfer is confirmed on-chain.</p>
+        <p>If you already have ZIDA and it is not on your Home list, it may be hidden:</p>
+        <h3>Mobile app</h3>
+        <ol>
+          <li>On the Home tab, tap <strong>Tokens</strong>.</li>
+          <li>Tap the sliders icon in the upper right.</li>
+          <li>Find ZIDA and turn its toggle on. Confirm the mint address matches this page.</li>
+        </ol>
+        <h3>Browser extension</h3>
+        <ol>
+          <li>On the Home tab, click the three-dot icon to the right of <strong>Tokens</strong>.</li>
+          <li>Click <strong>Manage Tokens</strong>.</li>
+          <li>Turn ZIDA on, and check the mint address.</li>
+        </ol>
+        <p>You can also search in Phantom by pasting the official mint address. On mobile, use the search field at the bottom of Home. In the extension, use the search icon in the lower right.</p>
+        <p class="help-row">
+          <a class="help" href="https://help.phantom.com/articles/can-i-manually-add-tokens-to-phantom-27309470600851" rel="noopener noreferrer">Phantom: adding tokens</a>
+          <a class="help" href="https://help.phantom.com/articles/manage-hidden-tokens-and-collectibles-in-phantom-42969287602963" rel="noopener noreferrer">Phantom: hidden tokens</a>
+          <a class="help" href="https://help.phantom.com/articles/find-your-wallet-address-in-phantom-28355153389075" rel="noopener noreferrer">Phantom: find your address</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="solflare-heading">
+        <h2 id="solflare-heading">Solflare</h2>
+        <p>ZIDA usually appears in Solflare automatically once a transfer to your Solana address is confirmed on-chain.</p>
+        <p>If it does not show under your tokens, look for an option to add a token (often under <strong>Tokens</strong> or a <strong>+</strong> control), paste the official mint address from this page, and confirm that the name and symbol are ZIDA. Menu names can vary between the mobile app, the web wallet and the browser extension.</p>
+        <p>If you are unsure what you are looking at, check the same address on <a href="https://solscan.io/token/7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5" rel="noopener noreferrer">Solscan</a>. That shows what is recorded on-chain, even if the app has not listed it yet.</p>
+        <p class="help-row">
+          <a class="help" href="https://help.solflare.com/en/articles/9271543-transferring-tokens-to-your-solflare-wallet-a-step-by-step-guide" rel="noopener noreferrer">Solflare: receive tokens</a>
+        </p>
+      </section>
+
+      <section class="safety" aria-labelledby="safety-heading">
+        <h2 id="safety-heading">Stay safe</h2>
+        <ul>
+          <li>Never share your recovery phrase, seed phrase or private keys with anyone. Anyone who has them can take control of your wallet.</li>
+          <li>The ZIDA team will never send you a direct message asking for your recovery phrase, keys, codes or a screenshot of your wallet backup.</li>
+          <li>Beware of fake ZIDA tokens that copy the name or logo. Always check the mint address against the one on this page: <span class="mint">7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5</span>.</li>
+          <li>Your Solana receive address is public and safe to share. Your recovery phrase is not.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p class="social">
+        <a href="index.html">Home</a>
+        <a href="https://x.com/zidacoin" rel="noopener noreferrer">X</a>
+        <a href="https://solscan.io/token/7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5" rel="noopener noreferrer">Solscan</a>
+      </p>
+      <p class="disclaimer">ZIDA is not currently offered for sale. Nothing on this page is an offer to the public, a solicitation, or investment advice. Crypto-assets are risky and can lose their value.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var button = document.getElementById("copy-mint");
+      var address = document.getElementById("mint-address");
+      if (!button || !address) return;
+      var label = button.textContent;
+      button.addEventListener("click", function () {
+        var text = address.textContent.trim();
+        var done = function () {
+          button.textContent = "Copied";
+          button.setAttribute("data-copied", "true");
+          window.setTimeout(function () {
+            button.textContent = label;
+            button.removeAttribute("data-copied");
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            window.prompt("Copy the mint address", text);
+          });
+        } else {
+          window.prompt("Copy the mint address", text);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -103,6 +103,30 @@
       color: var(--ink);
     }
 
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem 0.9rem;
+      margin: 1.15rem 0 0;
+      font-size: 0.92rem;
+    }
+
+    .site-nav a {
+      color: var(--orange-deep);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover { text-decoration: underline; }
+
+    .site-nav a[aria-current="page"] {
+      color: var(--ink);
+      text-decoration: none;
+      cursor: default;
+    }
+
     section {
       background: var(--card);
       border: 1px solid var(--line);
@@ -193,7 +217,9 @@
     button.copy:hover { filter: brightness(1.05); }
 
     button.copy:focus-visible,
-    .links a:focus-visible {
+    .links a:focus-visible,
+    .site-nav a:focus-visible,
+    .social a:focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 3px;
     }
@@ -208,6 +234,8 @@
       flex-wrap: wrap;
       gap: 0.7rem;
     }
+
+    section p + .links { margin-top: 0.9rem; }
 
     .links a {
       display: inline-flex;
@@ -238,7 +266,18 @@
 
     .social {
       margin: 0 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.15rem;
     }
+
+    .social a {
+      color: var(--orange-deep);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .social a:hover { text-decoration: underline; }
 
     .social a[hidden] { display: none !important; }
 
@@ -273,6 +312,11 @@
       <p class="kicker">Community token on Solana</p>
       <h1>ZIDA</h1>
       <p class="lead">An affordable, easy-to-access community token that rewards its holders with periodic gifts, worldwide.</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="wallet.html">Wallet guide</a>
+        <a href="https://x.com/zidacoin" rel="noopener noreferrer">X</a>
+      </nav>
     </header>
 
     <main>
@@ -324,6 +368,14 @@
         </dl>
       </section>
 
+      <section aria-labelledby="wallet-heading">
+        <h2 id="wallet-heading">Add ZIDA to your wallet</h2>
+        <p>ZIDA is a Solana SPL token. A wallet search for “ZIDA” may not find it yet. Use the official mint address on this page, or follow the step-by-step guide for Trust Wallet, Phantom and Solflare.</p>
+        <nav class="links" aria-label="Wallet guide">
+          <a href="wallet.html">How to add ZIDA to your wallet</a>
+        </nav>
+      </section>
+
       <section aria-labelledby="explore-heading">
         <h2 id="explore-heading">Explore on-chain</h2>
         <nav class="links" aria-label="On-chain explorers">
@@ -335,6 +387,7 @@
 
     <footer>
       <p class="social">
+        <a href="wallet.html">Wallet guide</a>
         <a id="x-link" href="https://x.com/zidacoin" rel="noopener noreferrer">X</a>
       </p>
       <p class="disclaimer">ZIDA is not currently offered for sale. Nothing on this page is an offer to the public, a solicitation, or investment advice. Crypto-assets are risky and can lose their value.</p>
