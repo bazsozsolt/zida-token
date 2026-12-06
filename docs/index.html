@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZIDA — Community token on Solana</title>
+  <meta name="description" content="ZIDA is an affordable, easy-to-access community token that rewards its holders with periodic gifts, worldwide.">
+  <meta name="theme-color" content="#E85A32">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="canonical" href="https://bazsozsolt.github.io/zida-token/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZIDA">
+  <meta property="og:description" content="An affordable, easy-to-access community token that rewards its holders with periodic gifts, worldwide.">
+  <meta property="og:image" content="https://bazsozsolt.github.io/zida-token/logo.png">
+  <meta property="og:url" content="https://bazsozsolt.github.io/zida-token/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ZIDA">
+  <meta name="twitter:description" content="An affordable, easy-to-access community token that rewards its holders with periodic gifts, worldwide.">
+  <meta name="twitter:image" content="https://bazsozsolt.github.io/zida-token/logo.png">
+  <style>
+    :root {
+      --orange: #f07030;
+      --orange-deep: #e85a32;
+      --orange-warm: #f09020;
+      --ink: #2a1c16;
+      --muted: #6d564b;
+      --line: rgba(232, 90, 50, 0.18);
+      --card: #fffdfb;
+      --bg: #fff6ef;
+      --halo: rgba(240, 112, 48, 0.16);
+      --focus: #c4461c;
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+      --mono: "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--halo), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(240, 144, 32, 0.08), transparent 40%),
+        var(--bg);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(760px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 3.25rem 0 2.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .logo-wrap {
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 1.35rem;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow:
+        0 0 0 1px var(--line),
+        0 18px 40px var(--halo);
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-wrap img {
+      width: 148px;
+      height: 148px;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      letter-spacing: 0.18em;
+      margin: 0 0 0.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      margin: 1.15rem auto 0;
+      max-width: 38rem;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.5rem 1.6rem 1.55rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 10px 30px rgba(42, 28, 22, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
+    }
+
+    section p {
+      margin: 0;
+      color: #3b2a23;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem 1.25rem;
+      margin: 0;
+    }
+
+    .facts div {
+      margin: 0;
+    }
+
+    .facts dt {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.2rem;
+    }
+
+    .facts dd {
+      margin: 0;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mint-block {
+      grid-column: 1 / -1;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .mint-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .mint {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      word-break: break-all;
+      line-height: 1.45;
+      flex: 1 1 16rem;
+    }
+
+    button.copy {
+      appearance: none;
+      border: 1px solid var(--orange-deep);
+      background: linear-gradient(135deg, var(--orange-warm), var(--orange-deep));
+      color: #fff;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px var(--halo);
+    }
+
+    button.copy:hover { filter: brightness(1.05); }
+
+    button.copy:focus-visible,
+    .links a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    button.copy[data-copied="true"] {
+      background: #2f6b3c;
+      border-color: #2f6b3c;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.6rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--orange-deep);
+      color: var(--orange-deep);
+      text-decoration: none;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .links a:hover {
+      background: linear-gradient(135deg, var(--orange-warm), var(--orange-deep));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    footer {
+      margin-top: 1.6rem;
+      padding: 0 0.2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .social {
+      margin: 0 0 1rem;
+    }
+
+    .social a[hidden] { display: none !important; }
+
+    .disclaimer {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding-top: 2.1rem; }
+      .logo-wrap { width: 140px; height: 140px; }
+      .logo-wrap img { width: 124px; height: 124px; }
+      .facts { grid-template-columns: 1fr; }
+      .lead { font-size: 1.05rem; }
+      section { padding: 1.25rem 1.15rem 1.3rem; border-radius: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button.copy, .links a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo-wrap">
+        <img src="logo.png" width="148" height="148" alt="ZIDA logo: an orange heart and globe with the letter Z">
+      </div>
+      <p class="kicker">Community token on Solana</p>
+      <h1>ZIDA</h1>
+      <p class="lead">An affordable, easy-to-access community token that rewards its holders with periodic gifts, worldwide.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="gifts-heading">
+        <h2 id="gifts-heading">Community gifts</h2>
+        <p>ZIDA rewards its holders with periodic, free community gifts, worldwide. Details coming soon.</p>
+      </section>
+
+      <section aria-labelledby="token-heading">
+        <h2 id="token-heading">Token details</h2>
+        <dl class="facts">
+          <div>
+            <dt>Name</dt>
+            <dd>ZIDA</dd>
+          </div>
+          <div>
+            <dt>Symbol</dt>
+            <dd>ZIDA</dd>
+          </div>
+          <div>
+            <dt>Network</dt>
+            <dd>Solana (SPL)</dd>
+          </div>
+          <div>
+            <dt>Decimals</dt>
+            <dd>9</dd>
+          </div>
+          <div>
+            <dt>Total supply</dt>
+            <dd>1,000,000,000 ZIDA</dd>
+          </div>
+          <div>
+            <dt>Mint authority</dt>
+            <dd>Currently held</dd>
+          </div>
+          <div class="mint-block">
+            <dt>Mint address</dt>
+            <dd>
+              <div class="mint-row">
+                <span class="mint" id="mint-address">7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5</span>
+                <button class="copy" type="button" id="copy-mint" aria-label="Copy mint address">Copy</button>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="explore-heading">
+        <h2 id="explore-heading">Explore on-chain</h2>
+        <nav class="links" aria-label="On-chain explorers">
+          <a href="https://solscan.io/token/7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5" rel="noopener noreferrer">Solscan</a>
+          <a href="https://explorer.solana.com/address/7Dyk7wDYMaYY9WtoptxiseXtCKF2ReF8CAfMVbK4s7W5" rel="noopener noreferrer">Solana Explorer</a>
+        </nav>
+      </section>
+    </main>
+
+    <footer>
+      <p class="social">
+        X — coming soon
+        <a id="x-link" href="https://x.com/" hidden rel="noopener noreferrer">X</a>
+      </p>
+      <p class="disclaimer">ZIDA is not currently offered for sale. Nothing on this page is an offer to the public, a solicitation, or investment advice. Crypto-assets are risky and can lose their value.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var button = document.getElementById("copy-mint");
+      var address = document.getElementById("mint-address");
+      if (!button || !address) return;
+      var label = button.textContent;
+      button.addEventListener("click", function () {
+        var text = address.textContent.trim();
+        var done = function () {
+          button.textContent = "Copied";
+          button.setAttribute("data-copied", "true");
+          window.setTimeout(function () {
+            button.textContent = label;
+            button.removeAttribute("data-copied");
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            window.prompt("Copy the mint address", text);
+          });
+        } else {
+          window.prompt("Copy the mint address", text);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
